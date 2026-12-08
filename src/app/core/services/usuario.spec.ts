@@ -73,4 +73,30 @@ describe('UsuarioService', () => {
         });
         expect(resultado).toEqual(resposta);
     });
+
+    it('deve retornar conflito de e-mail', () => {
+    const usuario: UsuarioRequest = {
+        nome: 'João',
+        email: 'joao@exemplo.com',
+        senha: 'Teste@123456',
+        perfil: 'OPERADOR'
+    };
+    let status = 0;
+    service.cadastrar(usuario).subscribe({
+        error: erro => {
+            status = erro.status;
+        }
+    });
+    const req = httpMock.expectOne(
+        `${environment.apiUrl}/usuarios`
+    );
+    req.flush(
+        { mensagem: 'E-mail já cadastrado' },
+        {
+            status: 409,
+            statusText: 'Conflict'
+        }
+    );
+    expect(status).toBe(409);
+  });
 });

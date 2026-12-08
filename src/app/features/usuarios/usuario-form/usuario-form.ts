@@ -148,15 +148,12 @@ export class UsuarioForm implements OnInit {
                 this.salvando.set(false);
                 this.router.navigate(['/usuarios']);
             },
-           error: erro => {
-
-    this.erro.set(
-        this.apiError.mensagem(erro)
-    );
-
-    this.salvando.set(false);
-
-}
+            error: erro => {
+                this.erro.set(
+                    this.apiError.mensagem(erro)
+                );
+                this.salvando.set(false);
+            }
         });
     }
 }
