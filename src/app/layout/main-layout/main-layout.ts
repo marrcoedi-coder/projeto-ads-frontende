@@ -13,6 +13,7 @@ export class MainLayout {
   protected authService = inject(AuthService);
   protected notificacao = inject(NotificacaoService); // <-- 2. Coloque a linha aqui dentro da classe
   private router = inject(Router);
+  readonly auth = inject(AuthService);
 
   sair(): void {
     this.authService.logout();

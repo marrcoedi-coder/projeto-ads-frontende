@@ -1,23 +1,21 @@
-import { Component, OnInit, signal } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
+import { Component, OnInit, signal } from '@angular/core';
+import { LancamentoResponse } from '../../../models/lancamento.model';
 import { LancamentoService } from '../../../core/services/lancamento.service';
-import { LancamentoRequest, LancamentoResponse } from '../../../models/lancamento.model';
-// Em lancamento-lista.ts, adicionar import:
 import { LancamentoForm } from '../lancamento-form/lancamento-form';
 
- 
 @Component({
-  selector: 'app-lancamento-lista',
   imports: [CurrencyPipe, DatePipe, LancamentoForm],
-
-  templateUrl: './lancamento-lista.html'
+  selector: 'app-lancamento-lista',
+  styleUrl: './lancamento-lista.css',
+  templateUrl: './lancamento-lista.html',
 })
+
 export class LancamentoLista implements OnInit {
   lancamentos = signal<LancamentoResponse[]>([]);
   carregando = signal(false);
   erro = signal('');
-  lancamentoSelecionada: LancamentoRequest | null = null;
-  
+  lancamentoSelecionado: LancamentoResponse | null = null;
  
   constructor(private lancamentoService: LancamentoService) {}
   ngOnInit(): void { this.carregar(); }
@@ -37,9 +35,38 @@ export class LancamentoLista implements OnInit {
       }
     });
   }
-  editar(lancamento: LancamentoRequest): void {
-    this.lancamentoSelecionada = { ...lancamento };
+  editar(lacamento: LancamentoResponse): void {
+    this.lancamentoSelecionado = { ...lacamento };
   }
 
+  excluir(id: number): void {
+    if (!confirm('Deseja excluir o lançamento?')) {
+        return;
+    }
+
+    this.lancamentoService.excluir(id).subscribe({
+        next: () => {
+            this.lancamentos.update(lista =>
+                lista.filter(
+                    item => item.id !== id
+                )
+            );
+        },
+        error: () => {
+            this.erro.set(
+                'Erro ao excluir lançamento.'
+            );
+        }
+    });
+  }
+
+  aoSalvar(): void {
+    this.lancamentoSelecionado = null;
+    this.carregar();
+  }
+
+  aoCancelar(): void {
+    this.lancamentoSelecionado = null;
+  }
 
 }
