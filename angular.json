@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "Controle-Financeiro": {
+    "controle-financeiro": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -62,10 +62,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "Controle-Financeiro:build:production"
+              "buildTarget": "controle-financeiro:build:production"
             },
             "development": {
-              "buildTarget": "Controle-Financeiro:build:development"
+              "buildTarget": "controle-financeiro:build:development"
             }
           },
           "defaultConfiguration": "development"
